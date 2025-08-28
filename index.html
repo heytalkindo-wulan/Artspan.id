@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARTVIBE | Learn, Connect, Collect Art</title>
+  <meta name="description" content="Learn art, join a community, and buy from emerging artists. Made for Gen Z & Millennials who want art that means something." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #6c5ce7;
+      --secondary: #fd79a8;
+      --dark: #1e2022;
+      --light: #f9f9f9;
+      --gray: #adb5bd;
+      --success: #00b894;
+      --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 180px 0 100px;
+      background: url('https://images.unsplash.com/photo-1583410309820-b482d0c9a517?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+      background-size: cover;
+      position: relative;
+      color: white;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    /* Section General */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+      font-size: 2.2rem;
+      color: var(--primary);
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    /* Courses */
+    .courses {
+      background: var(--dark);
+      color: white;
+    }
+
+    .courses .section-title {
+      color: white;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .course-img {
+      height: 200px;
+      background: #ddd;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .course-content {
+      padding: 20px;
+      color: var(--dark);
+    }
+
+    .course-tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .course-price {
+      font-weight: 700;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+    /* Vault */
+    .vault {
+      text-align: center;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    }
+
+    .vault-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .pricing-box {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-top: 40px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .pricing-box h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    .benefits {
+      list-style: none;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .benefits li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .benefits li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    /* Marketplace */
+    .marketplace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .art-piece {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .art-piece:hover {
+      transform: translateY(-8px);
+    }
+
+    .art-img {
+      height: 250px;
+      background: #eee;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .art-info {
+      padding: 15px;
+      background: white;
+    }
+
+    .art-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .art-artist {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .art-price {
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 10px;
+    }
+
+    /* Blog */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .blog-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .blog-img {
+      height: 200px;
+      background: #ddd;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .blog-content {
+      padding: 20px;
+      background: white;
+    }
+
+    .blog-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      background: var(--gradient);
+      color: white;
+      padding: 100px 0;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .cta .btn {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .footer-links h4 {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #ddd;
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+
+    .socials {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .socials a {
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #444;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">ARTVIBE</a>
+        <div class="nav-links">
+          <a href="#learn">Learn</a>
+          <a href="#vault">The Vault</a>
+          <a href="#marketplace">Shop Art</a>
+          <a href="#blog">Vibe Feed</a>
+          <a href="#join" class="btn">Join Free</a>
+        </div>
+        <div class="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Art That Vibes With You</h1>
+        <p>From Beyoncé’s symbolism to video game aesthetics — learn, connect, and collect art that actually matters to your life.</p>
+        <a href="#learn" class="btn">Start Learning Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="container">
+    <h2 class="section-title">How ARTVIBE Works</h2>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Attract</h3>
+        <p>Free viral content on TikTok, IG, and YouTube that connects art to music, film, and pop culture.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <h3>Educate</h3>
+        <p>Paid workshops and a members-only Vault to dive deep and join a real art community.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shopping-bag"></i></div>
+        <h3>Transact</h3>
+        <p>Buy emerging art with confidence — we partner with top galleries and soon launch our own marketplace.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learn -->
+  <section id="learn" class="container courses">
+    <h2 class="section-title">Learn Art That Matters</h2>
+    <p style="text-align:center; max-width:700px; margin:0 auto 50px; color:white; opacity:0.9;">
+      No jargon. No elitism. Just real art lessons tied to the culture you love.
+    </p>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1615887027711-4587cfb565d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="course-content">
+          <span class="course-tag">Webinar</span>
+          <h3>Street Art 101</h3>
+          <p>From Banksy to your local mural scene — decode the messages and movements.</p>
+          <div class="course-price">$49</div>
+          <a href="#" class="btn">Enroll Now</a>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1602176039505-8b83e4f1e5c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="course-content">
+          <span class="course-tag">Workshop</span>
+          <h3>Digital Art & NFTs</h3>
+          <p>Create, mint, and understand digital art without the crypto confusion.</p>
+          <div class="course-price">$79</div>
+          <a href="#" class="btn">Enroll Now</a>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1558611819-884d5c43fb4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="course-content">
+          <span class="course-tag">Free</span>
+          <h3>Buying Art on a Budget</h3>
+          <p>How to start a collection under $200 — without sacrificing taste.</p>
+          <div class="course-price">Free</div>
+          <a href="#" class="btn">Watch Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Vault -->
+  <section id="vault" class="vault">
+    <div class="container">
+      <h2 class="section-title">The Vault</h2>
+      <div class="vault-content">
+        <p>Join a community of art lovers, creators, and collectors. Get exclusive access to AMAs, virtual gallery tours, and artist collabs.</p>
+      </div>
+      <div class="pricing-box">
+        <h3>Join The Vault</h3>
+        <div class="price">$10<span>/month</span></div>
+        <ul class="benefits">
+          <li>Weekly artist AMAs</li>
+          <li>Exclusive video content</li>
+          <li>Virtual gallery tours</li>
+          <li>Discord community access</li>
+          <li>Early access to drops</li>
+        </ul>
+        <a href="#" class="btn">Join Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace -->
+  <section id="marketplace" class="container">
+    <h2 class="section-title">Shop Emerging Art</h2>
+    <p style="text-align:center; max-width:700px; margin:0 auto 50px; opacity:0.8;">
+      We earn a small commission when you buy through our links — so you support artists and keep ARTVIBE free.
+    </p>
+    <div class="marketplace-grid">
+      <div class="art-piece">
+        <div class="art-img" style="background-image: url('https://images.unsplash.com/photo-1615887027711-4587cfb565d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="art-info">
+          <div class="art-title">Neon Dreams</div>
+          <div class="art-artist">by @jadepixel</div>
+          <div class="art-price">$320</div>
+          <a href="https://www.saatchiart.com" target="_blank" class="btn" style="margin-top:10px; padding:8px 16px; font-size:0.9rem;">View on Saatchi</a>
+        </div>
+      </div>
+      <div class="art-piece">
+        <div class="art-img" style="background-image: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="art-info">
+          <div class="art-title">Digital Rain</div>
+          <div class="art-artist">by @cybermuse</div>
+          <div class="art-price">$450</div>
+          <a href="https://www.artsy.net" target="_blank" class="btn" style="margin-top:10px; padding:8px 16px; font-size:0.9rem;">View on Artsy</a>
+        </div>
+      </div>
+      <div class="art-piece">
+        <div class="art-img" style="background-image: url('https://images.unsplash.com/photo-1593474318759-00e5fdab8b4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="art-info">
+          <div class="art-title">Urban Echo</div>
+          <div class="art-artist">by @graffiti_luke</div>
+          <div class="art-price">$280</div>
+          <a href="https://www.saatchiart.com" target="_blank" class="btn" style="margin-top:10px; padding:8px 16px; font-size:0.9rem;">View on Saatchi</a>
+        </div>
+      </div>
+      <div class="art-piece">
+        <div class="art-img" style="background-image: url('https://images.unsplash.com/photo-1614237716084-3a500e9f1320?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="art-info">
+          <div class="art-title">Glitch Portrait</div>
+          <div class="art-artist">by @datamuse</div>
+          <div class="art-price">$520</div>
+          <a href="https://www.artsy.net" target="_blank" class="btn" style="margin-top:10px; padding:8px 16px; font-size:0.9rem;">View on Artsy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog / Vibe Feed -->
+  <section id="blog" class="container">
+    <h2 class="section-title">Vibe Feed</h2>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1534350494197-5a25a2b8e334?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="blog-content">
+          <span class="blog-tag">Culture</span>
+          <h3>The Hidden Symbolism in Beyoncé’s ‘Renaissance’</h3>
+          <p>How Afrofuturism and ballroom culture are redefining modern art.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1518135714420-67f7e5014dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="blog-content">
+          <span class="blog-tag">Design</span>
+          <h3>This Video Game Artist Is the New Monet</h3>
+          <p>How virtual landscapes are becoming the impressionism of our time.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1587910420074-b88c8634c9d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="blog-content">
+          <span class="blog-tag">Tips</span>
+          <h3>Buying Art on a $50 Budget</h3>
+          <p>Yes, it’s possible. Here’s how to start a collection without breaking the bank.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" class="cta">
+    <div class="container">
+      <h2>Ready to Vibe With Art?</h2>
+      <p>Join 50,000+ Gen Z and Millennials learning, collecting, and connecting through ARTVIBE.</p>
+      <a href="#" class="btn">Join Free Today</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">ARTVIBE</div>
+          <p>Art isn’t for museums. It’s for you.</p>
+          <div class="socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Learn</h4>
+          <a href="#">Free Guides</a>
+          <a href="#">Webinars</a>
+          <a href="#">Workshops</a>
+        </div>
+        <div class="footer-links">
+          <h4>The Vault</h4>
+          <a href="#">Membership</a>
+          <a href="#">Community</a>
+          <a href="#">AMAs</a>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <a href="#">Contact</a>
+          <a href="#">FAQ</a>
+          <a href="#">Affiliate Program</a>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2025 ARTVIBE. All rights reserved. Made with ✨ for art lovers.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
