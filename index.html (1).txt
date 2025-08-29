@@ -1,0 +1,628 @@
+import React, { useState, useEffect } from "react";
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState("home");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  const testimonials = [
+    {
+      name: "Luna, 21",
+      role: "Graphic Design Student",
+      text: "I never thought I’d understand art like this. Artspan made me feel like I belong in the art world — even though I started with zero knowledge.",
+      image: "https://placehold.co/80x80/000000/ffd801?text=L"
+    },
+    {
+      name: "Rio, 19",
+      role: "Music Producer",
+      text: "The Beyoncé x Art video blew my mind. Now I’m collecting prints from emerging artists and even joined the Discord to chat with other new collectors.",
+      image: "https://placehold.co/80x80/000000/ffd801?text=R"
+    },
+    {
+      name: "Nisa, 23",
+      role: "Fashion Enthusiast",
+      text: "I bought my first artwork for $120. It’s not just decor — it’s a flex that I’m part of something cool. Artspan made it easy and fun.",
+      image: "https://placehold.co/80x80/000000/ffd801?text=N"
+    }
+  ];
+
+  const courses = [
+    {
+      title: "Art & Meme Culture",
+      desc: "How internet humor shapes today’s most viral artists.",
+      duration: "45 min",
+      level: "Beginner",
+      price: "Free",
+      image: "https://placehold.co/400x300/ffffff/000000?text=MEME+ART+LAB"
+    },
+    {
+      title: "Street Art: From Vandalism to $1M Canvases",
+      desc: "The wild journey of graffiti into galleries and crypto art.",
+      duration: "90 min",
+      level: "All Levels",
+      price: "$25",
+      image: "https://placehold.co/400x300/000000/ffd801?text=STREET+ART+REVOLUTION"
+    },
+    {
+      title: "How to Buy Your First Artwork",
+      desc: "No fluff. Just how to spot value, avoid scams, and flex your taste.",
+      duration: "60 min",
+      level: "New Collectors",
+      price: "$15",
+      image: "https://placehold.co/400x300/ffd801/000000?text=ART+INVESTING+101"
+    }
+  ];
+
+  const events = [
+    {
+      title: "Virtual Gallery: Neon Dreams",
+      date: "June 15, 7PM WIB",
+      location: "Online (Discord)",
+      type: "Digital Art",
+      spots: "42/50",
+      image: "https://placehold.co/300x200/000000/ffd801?text=NEON+DREAMS"
+    },
+    {
+      title: "Artist AMA: Dilla the Graffiti Queen",
+      date: "June 18, 8PM WIB",
+      location: "Live on YouTube",
+      type: "Street Art",
+      spots: "Live",
+      image: "https://placehold.co/300x200/ffd801/000000?text=GRAFFITI+QUEEN"
+    },
+    {
+      title: "Yogyakarta Art Walk",
+      date: "June 22, 2PM",
+      location: "Jalan Prawirotaman",
+      type: "Exhibition",
+      spots: "Tickets",
+      image: "https://placehold.co/300x200/000000/ffffff?text=YOGYA+ART+WALK"
+    }
+  ];
+
+  const artworks = [
+    {
+      title: "Glitch Goddess",
+      artist: "Tara S.",
+      price: "$80",
+      image: "https://placehold.co/400x400/ffd801/000000?text=GLITCH+GODDESS",
+      limited: true
+    },
+    {
+      title: "Concrete Jungle",
+      artist: "Raka M.",
+      price: "$120",
+      image: "https://placehold.co/400x400/000000/ffd801?text=CONCRETE+JUNGLE",
+      limited: false
+    },
+    {
+      title: "Pixel Heart",
+      artist: "Maya L.",
+      price: "$95",
+      image: "https://placehold.co/400x400/ffd801/000000?text=PIXEL+HEART",
+      limited: true
+    }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const Navigation = () => (
+    <nav className="fixed w-full z-50 transition-all duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-yellow-400 border-2 border-black flex items-center justify-center">
+              <span className="text-black font-black text-sm">🎨</span>
+            </div>
+            <span className="text-xl font-black text-black">Artspan.id</span>
+          </div>
+          
+          <div className="hidden md:flex space-x-8">
+            {["home", "courses", "events", "art", "vault"].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`capitalize py-2 transition-all duration-200 relative group ${
+                  activeTab === tab ? "text-yellow-400" : "text-black hover:text-yellow-400"
+                }`}
+              >
+                {tab}
+                {activeTab === tab && (
+                  <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-yellow-400"></div>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <button
+            className="md:hidden text-black"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t-2 border-yellow-400 mt-2 pb-4">
+            {["home", "courses", "events", "art", "vault"].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => {
+                  setActiveTab(tab);
+                  setIsMenuOpen(false);
+                }}
+                className="block w-full text-left px-4 py-3 capitalize text-black hover:text-yellow-400 transition-colors duration-200 border-l-2 border-transparent hover:border-yellow-400 ml-2"
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+
+  const Hero = () => (
+    <div className="pt-16 min-h-screen flex items-center relative overflow-hidden">
+      {/* Animated background elements */}
+      <div 
+        className="absolute w-96 h-96 bg-yellow-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"
+        style={{
+          left: mousePosition.x * 0.02,
+          top: mousePosition.y * 0.02,
+        }}
+      ></div>
+      <div 
+        className="absolute w-96 h-96 bg-black rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"
+        style={{
+          right: mousePosition.x * 0.01,
+          top: mousePosition.y * 0.03,
+        }}
+      ></div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <div className="inline-block bg-black text-yellow-400 px-4 py-2 rounded-full text-sm font-bold animate-bounce">
+              NEW: Beyoncé x Art Deep Dive
+            </div>
+            
+            <h1 className="text-5xl lg:text-7xl font-black leading-tight">
+              Art that{" "}
+              <span className="bg-yellow-400 text-black px-4">slaps</span>{" "}
+              — not sleeps.
+            </h1>
+            
+            <p className="text-xl text-gray-600 leading-relaxed">
+              No art degree? No problem. We break down art like your favorite TikTok trend — 
+              with memes, music, and zero pretentiousness. Learn, collect, and flex your taste.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <button 
+                onClick={() => setActiveTab("courses")}
+                className="bg-black text-yellow-400 px-8 py-4 text-lg font-black rounded border-2 border-black hover:bg-yellow-400 hover:text-black transition-all duration-300 transform hover:scale-105"
+              >
+                Start Learning (It's Free)
+              </button>
+              <button 
+                onClick={() => setActiveTab("vault")}
+                className="border-2 border-yellow-400 text-yellow-400 px-8 py-4 text-lg font-black rounded hover:bg-yellow-400 hover:text-black transition-all duration-300 transform hover:scale-105"
+              >
+                Join The Vault
+              </button>
+            </div>
+            
+            <div className="flex items-center space-x-4 pt-4">
+              <div className="flex -space-x-2">
+                {[1, 2, 3, 4].map(i => (
+                  <div key={i} className="w-8 h-8 bg-gray-300 rounded-full border-2 border-white"></div>
+                ))}
+              </div>
+              <span className="text-sm text-gray-500">12,000+ art rebels already in</span>
+            </div>
+          </div>
+          
+          <div className="relative">
+            <div className="absolute -inset-4 bg-yellow-400 rounded-2xl transform rotate-3"></div>
+            <img 
+              src="https://placehold.co/500x600/000000/ffd801?text=ART+REBELS" 
+              alt="Art Rebels Community" 
+              className="relative rounded-xl shadow-2xl w-full"
+            />
+            <div className="absolute -bottom-6 -left-6 bg-black text-yellow-400 px-6 py-3 rounded-lg border-2 border-yellow-400 font-black">
+              🔥 TRENDING
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const CoursesSection = () => (
+    <div className="py-32 relative overflow-hidden">
+      {/* Background pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="black" strokeWidth="1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="text-center mb-20">
+          <h2 className="text-5xl font-black mb-6 text-black">Learn Art Like It's a Vibe</h2>
+          <p className="text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            No lectures. No textbooks. Just real talk about art in the context of music, fashion, 
+            gaming, and meme culture. Start with zero knowledge — leave with fire takes.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-10">
+          {courses.map((course, index) => (
+            <div key={index} className="group relative">
+              <div className="absolute -inset-0.5 bg-yellow-400 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
+              <div className="relative bg-white p-8 rounded-2xl border-2 border-black hover:border-yellow-400 transition-all duration-300 hover:transform hover:scale-105">
+                <div className="relative mb-6 overflow-hidden rounded-lg">
+                  <img 
+                    src={course.image} 
+                    alt={course.title}
+                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                
+                <div className="flex justify-between items-start mb-4">
+                  <span className="bg-black text-yellow-400 px-4 py-1.5 text-sm font-black rounded">
+                    {course.level}
+                  </span>
+                  <span className="text-yellow-400 font-black">{course.duration}</span>
+                </div>
+                
+                <h3 className="text-2xl font-black mb-3 text-black group-hover:text-yellow-400 transition-colors">
+                  {course.title}
+                </h3>
+                
+                <p className="text-gray-600 mb-6">{course.desc}</p>
+                
+                <div className="flex justify-between items-center">
+                  <span className="text-yellow-400 font-black text-xl">{course.price}</span>
+                  <button className="bg-black text-yellow-400 px-6 py-3 font-black rounded border-2 border-black hover:bg-yellow-400 hover:text-black transition-all duration-300">
+                    Enroll
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const EventsSection = () => (
+    <div className="py-32 bg-black text-white relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-20">
+          <h2 className="text-5xl font-black mb-6 text-yellow-400">What's Poppin' in the Art World</h2>
+          <p className="text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+            Virtual AMAs, gallery drops, and real-world events — all curated for people who 
+            actually care about art (and looking cool while doing it).
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {events.map((event, index) => (
+            <div key={index} className="group relative">
+              <div className="absolute -inset-0.5 bg-yellow-400 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
+              <div className="relative bg-white p-8 rounded-2xl border-2 border-yellow-400 hover:border-black transition-all duration-300 hover:transform hover:scale-105">
+                <div className="relative mb-6 overflow-hidden rounded-lg">
+                  <img 
+                    src={event.image} 
+                    alt={event.title}
+                    className="w-full h-40 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                </div>
+                
+                <div className="flex justify-between items-start mb-4">
+                  <span className="bg-yellow-400 text-black px-3 py-1.5 text-xs font-black rounded">
+                    {event.type}
+                  </span>
+                  <span className="text-black font-black text-sm">{event.spots}</span>
+                </div>
+                
+                <h3 className="text-2xl font-black mb-3 text-black group-hover:text-yellow-400 transition-colors">
+                  {event.title}
+                </h3>
+                
+                <div className="text-sm text-gray-600 space-y-1 mb-6">
+                  <div>{event.date}</div>
+                  <div>{event.location}</div>
+                </div>
+                
+                <button className="w-full bg-yellow-400 text-black py-3 font-black rounded border-2 border-black hover:bg-black hover:text-yellow-400 transition-all duration-300">
+                  Get Details
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const ArtSection = () => (
+    <div className="py-32 relative overflow-hidden">
+      <div className="absolute inset-0 opacity-5">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="10" r="2" fill="black" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#dots)" />
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="text-center mb-20">
+          <h2 className="text-5xl font-black mb-6 text-black">Start Your Collection (From $80)</h2>
+          <p className="text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            Buy art from emerging artists before they blow up. No galleries. No gatekeeping. 
+            Just fire pieces you'll actually want to flex on Instagram.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-10 mb-16">
+          {artworks.map((art, index) => (
+            <div key={index} className="group">
+              <div className="relative mb-4 overflow-hidden rounded-2xl border-2 border-black">
+                <img 
+                  src={art.image} 
+                  alt={art.title}
+                  className="w-full aspect-square object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                {art.limited && (
+                  <div className="absolute top-4 left-4 bg-black text-yellow-400 px-3 py-1.5 text-xs font-black rounded border-2 border-yellow-400 animate-pulse">
+                    LIMITED
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              
+              <div className="flex justify-between items-start mb-2">
+                <div>
+                  <h3 className="text-2xl font-black">{art.title}</h3>
+                  <p className="text-gray-600">by {art.artist}</p>
+                </div>
+                <span className="text-yellow-400 font-black text-2xl">{art.price}</span>
+              </div>
+              
+              <button className="w-full bg-black text-yellow-400 py-4 font-black rounded border-2 border-black hover:bg-yellow-400 hover:text-black transition-all duration-300 transform hover:scale-105">
+                Add to Cart
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <button className="bg-transparent border-3 border-yellow-400 text-yellow-400 px-10 py-5 text-xl font-black rounded hover:bg-yellow-400 hover:text-black transition-all duration-300 transform hover:scale-105 inline-flex items-center space-x-2">
+            <span>Explore All Emerging Artists</span>
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const VaultSection = () => (
+    <div className="py-32 bg-yellow-400 relative overflow-hidden">
+      <div className="absolute inset-0 opacity-10">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid2" width="50" height="50" patternUnits="userSpaceOnUse">
+              <path d="M 50 0 L 0 0 0 50" fill="none" stroke="black" strokeWidth="2"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid2)" />
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="space-y-8">
+            <h2 className="text-5xl font-black mb-6 text-black">The Vault: Your Backstage Pass to Art</h2>
+            <p className="text-2xl text-black/90 mb-8 leading-relaxed">
+              For $10/month, get access to the inner circle: private Discord, exclusive artist AMAs, 
+              member-only drops, and real talk about building a collection that matters.
+            </p>
+            
+            <div className="space-y-6">
+              {[
+                "Private Discord community",
+                "Weekly artist AMAs",
+                "Early access to limited editions",
+                "Virtual gallery openings",
+                "Collecting strategy guides"
+              ].map((feature, index) => (
+                <div key={index} className="flex items-center space-x-4 group">
+                  <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <span className="text-black font-medium group-hover:text-gray-800 transition-colors">{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-6 pt-6">
+              <button className="bg-black text-yellow-400 px-10 py-5 text-xl font-black rounded hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-105 border-3 border-black">
+                Start 14-Day Free Trial
+              </button>
+              <button className="border-3 border-black text-black px-10 py-5 text-xl font-black rounded hover:bg-black hover:text-yellow-400 transition-all duration-300 transform hover:scale-105">
+                See What's Inside
+              </button>
+            </div>
+          </div>
+          
+          <div className="relative">
+            <div className="absolute -inset-6 bg-black rounded-3xl transform -rotate-6"></div>
+            <img 
+              src="https://placehold.co/500x400/000000/ffd801?text=THE+VAULT" 
+              alt="The Vault Community" 
+              className="relative rounded-2xl shadow-2xl w-full"
+            />
+            <div className="absolute -bottom-8 -right-8 bg-white text-black px-6 py-3 rounded-lg border-3 border-black font-black text-center transform rotate-3">
+              <div className="text-sm">TRY IT FREE</div>
+              <div className="text-lg">14 DAYS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const TestimonialsSection = () => (
+    <div className="py-32 relative overflow-hidden">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+        <h2 className="text-5xl font-black mb-16 text-black">Real People. Real Art. No BS.</h2>
+        
+        <div className="relative bg-white border-4 border-yellow-400 rounded-3xl p-12 hover:border-black transition-colors duration-300 transform hover:scale-105">
+          <div className="flex flex-col sm:flex-row items-center space-y-6 sm:space-y-0 sm:space-x-8">
+            <img 
+              src={testimonials[currentTestimonial].image}
+              alt={testimonials[currentTestimonial].name}
+              className="w-24 h-24 rounded-full border-4 border-yellow-400"
+            />
+            <div className="text-left sm:text-left">
+              <blockquote className="text-2xl mb-6 text-gray-700 italic leading-relaxed">
+                "{testimonials[currentTestimonial].text}"
+              </blockquote>
+              <div>
+                <div className="text-2xl font-black text-black">{testimonials[currentTestimonial].name}</div>
+                <div className="text-lg text-gray-600">{testimonials[currentTestimonial].role}</div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex justify-center space-x-3 mt-8">
+            {testimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentTestimonial(index)}
+                className={`w-4 h-4 rounded-full transition-all duration-300 border-2 ${
+                  index === currentTestimonial 
+                    ? 'bg-yellow-400 border-black' 
+                    : 'bg-transparent border-yellow-400 hover:bg-yellow-400'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const Footer = () => (
+    <footer className="bg-black text-yellow-400 pt-24 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid md:grid-cols-4 gap-8 mb-16">
+          <div>
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="w-10 h-10 bg-yellow-400 border-2 border-black flex items-center justify-center">
+                <span className="text-black font-black text-lg">🎨</span>
+              </div>
+              <span className="text-2xl font-black">Artspan.id</span>
+            </div>
+            <p className="text-gray-400 leading-relaxed">
+              Making art accessible, exciting, and worth flexing about since 2024.
+            </p>
+          </div>
+          
+          {[
+            ["Learn", "Courses", "Webinars", "Free Guides", "Tutorials"],
+            ["Community", "The Vault", "Discord", "Events", "Member Spotlights"],
+            ["Collect", "Emerging Artists", "Limited Editions", "Original Works", "Investing 101"]
+          ].map((column, colIndex) => (
+            <div key={colIndex}>
+              <h3 className="text-xl font-black mb-6">{column[0]}</h3>
+              <ul className="space-y-3">
+                {column.slice(1).map((item, index) => (
+                  <li key={index}>
+                    <a href="#" className="text-gray-400 hover:text-yellow-400 hover:translate-x-2 transition-all duration-300 block">
+                      {item}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        
+        <div className="border-t-2 border-yellow-400/30 pt-8 text-center">
+          <p className="text-gray-500 text-sm">
+            &copy; 2024 Artspan.id. For the culture. For the art. For you.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case "home":
+        return (
+          <>
+            <Hero />
+            <CoursesSection />
+            <EventsSection />
+            <ArtSection />
+            <VaultSection />
+            <TestimonialsSection />
+          </>
+        );
+      case "courses":
+        return <CoursesSection />;
+      case "events":
+        return <EventsSection />;
+      case "art":
+        return <ArtSection />;
+      case "vault":
+        return <VaultSection />;
+      default:
+        return <Hero />;
+    }
+  };
+
+  return (
+    <div className="font-sans bg-white text-black min-h-screen">
+      <Navigation />
+      {renderContent()}
+      <Footer />
+    </div>
+  );
+};
+
+export default App;
